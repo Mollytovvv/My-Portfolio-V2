@@ -11,7 +11,8 @@ import {
     HiOutlineCodeBracket,
     HiOutlineServerStack,
     HiOutlineCircleStack,
-    HiOutlineWrenchScrewdriver
+    HiOutlineWrenchScrewdriver,
+    HiOutlinePuzzlePiece
 } from "react-icons/hi2";
 
 import {
@@ -30,46 +31,67 @@ import {
     SiMongodb,
     SiMysql,
     SiPostgresql,
-    SiPostman,
-    SiNpm,
-    SiFigma
+    SiLaravel,
+    SiGraphql,
+    SiSupabase,
+    SiVercel,
+    SiXampp
 } from "react-icons/si";
-
-import { FiCode } from "react-icons/fi";
 
 import {
     FaGitAlt,
     FaGithub,
-    FaDatabase
+    FaDatabase,
+    FaKey,
+    FaShieldAlt,
+    FaEnvelope,
+    FaComments,
+    FaChartBar,
+    FaCreditCard
 } from "react-icons/fa";
 
-import { VscVscode } from "react-icons/vsc";
+import {
+    FiCode,
+    FiLayers
+} from "react-icons/fi";
 
 const skillGroups = [
     {
-        title: "Frontend",
+        title: "Languages",
         icon: HiOutlineCodeBracket,
         skills: [
-            { name: "React", icon: SiReact },
+            { name: "JavaScript", icon: SiJavascript },
             { name: "TypeScript", icon: SiTypescript },
-            { name: "Vite", icon: SiVite },
-            { name: "HTML5", icon: SiHtml5 },
-            { name: "CSS3", icon: SiCss },
-            { name: "JavaScript", icon: SiJavascript }
+            { name: "Python", icon: SiPython },
+            { name: "C#", icon: FiCode },
+            { name: "PHP", icon: SiPhp },
+            { name: "SQL", icon: FaDatabase },
+            { name: "Java", icon: FiCode }
         ]
     },
 
     {
-        title: "Backend",
+        title: "Frontend",
+        icon: FiLayers,
+        skills: [
+            { name: "React", icon: SiReact },
+            { name: "Vite", icon: SiVite },
+            { name: "HTML5", icon: SiHtml5 },
+            { name: "CSS3", icon: SiCss },
+            { name: "Framer Motion", icon: FiLayers }
+        ]
+    },
+
+    {
+        title: "Backend & APIs",
         icon: HiOutlineServerStack,
         skills: [
             { name: "Node.js", icon: SiNodedotjs },
             { name: "Express", icon: SiExpress },
-            { name: "Socket.IO", icon: SiSocketdotio },
-            { name: "PHP", icon: SiPhp },
-            { name: "Python", icon: SiPython },
-            { name: "Flask", icon: SiFlask },
-            { name: "C#", icon: FiCode }
+            { name: "Laravel", icon: SiLaravel },
+            { name: "REST APIs", icon: FiCode },
+            { name: "GraphQL", icon: SiGraphql },
+            { name: "Socket.IO", icon: SiSocketdotio }
         ]
     },
 
@@ -80,20 +102,35 @@ const skillGroups = [
             { name: "MongoDB", icon: SiMongodb },
             { name: "MySQL", icon: SiMysql },
             { name: "PostgreSQL", icon: SiPostgresql },
-            { name: "SQL Server", icon: FaDatabase }
+            { name: "Supabase", icon: SiSupabase },
+            { name: "Microsoft SQL Server", icon: FaDatabase }
         ]
     },
 
     {
-        title: "Developer Tools",
+        title: "Tools & Platforms",
         icon: HiOutlineWrenchScrewdriver,
         skills: [
             { name: "Git", icon: FaGitAlt },
             { name: "GitHub", icon: FaGithub },
-            { name: "VS Code", icon: VscVscode },
-            { name: "Postman", icon: SiPostman },
-            { name: "npm", icon: SiNpm },
-            { name: "Figma", icon: SiFigma }
+            { name: "Vercel", icon: SiVercel },
+            { name: "XAMPP", icon: SiXampp },
+            { name: "Visual Studio", icon: FiCode },
+            { name: "SSMS", icon: FaDatabase }
+        ]
+    },
+
+    {
+        title: "Integrations & Features",
+        icon: HiOutlinePuzzlePiece,
+        skills: [
+            { name: "JWT Authentication", icon: FaKey },
+            { name: "Role-Based Access Control", icon: FaShieldAlt },
+            { name: "Payment Gateway Integration", icon: FaCreditCard },
+            { name: "Transactional Email", icon: FaEnvelope },
+            { name: "Real-Time Messaging", icon: FaComments },
+            { name: "Dashboard Analytics", icon: FaChartBar },
+            { name: "KPI Cards", icon: FaChartBar }
         ]
     }
 ];
@@ -121,13 +158,14 @@ export default function Skills() {
                     </span>
 
                     <h2>
-                        Tech Stack
+                        Technical Skills
                     </h2>
 
                     <p>
-                        Technologies, frameworks, databases, and
-                        development tools I use to build modern
-                        web applications and software solutions.
+                        Programming languages, frontend and backend
+                        technologies, databases, development tools,
+                        and software integration capabilities I use
+                        to build modern applications and solutions.
                     </p>
                 </motion.div>
 

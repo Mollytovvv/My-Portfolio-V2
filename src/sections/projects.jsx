@@ -1,4 +1,6 @@
 
+import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
     SiReact,
     SiVite,
@@ -21,12 +23,16 @@ import {
 import {
     FiExternalLink,
     FiCode,
-    FiYoutube
+    FiYoutube,
+    FiChevronLeft,
+    FiChevronRight,
+    FiX
 } from "react-icons/fi";
 
 import { BsDatabaseFill } from "react-icons/bs";
 
 import { motion } from "framer-motion";
+
 import {
     fadeUp,
     staggerContainer
@@ -34,19 +40,63 @@ import {
 
 import "../styles/projects.css";
 
-import easyLaundryImage from "../assets/projects/easylaundry/home-easylaundry.jpg";
-import serviceDeskImage from "../assets/projects/service-desk/home-service-desk.jpg";
-import inventoryImage from "../assets/projects/inventory/home-inventory-analytics.jpg";
-import barangayImage from "../assets/projects/barangay/home-barangay-management.jpg";
+/* =====================================
+   PROJECT IMAGES
+===================================== */
+
+// EasyLaundry
+import easyLaundryHome from "../assets/projects/easylaundry/home-easylaundry.jpg";
+import easyLaundryLogin from "../assets/projects/easylaundry/login.jpg";
+import easyLaundryDashboard from "../assets/projects/easylaundry/user-dashboard.jpg";
+import easyLaundryBooking from "../assets/projects/easylaundry/book-a-service.jpg";
+import easyLaundryOrders from "../assets/projects/easylaundry/order-management.jpg";
+import easyLaundryAI from "../assets/projects/easylaundry/ai-assistant.jpg";
+
+// MollyTech Service Desk
+import serviceDeskHome from "../assets/projects/service-desk/home-service-desk.jpg";
+import serviceDeskLogin from "../assets/projects/service-desk/login.jpg";
+import serviceDeskForgotPassword from "../assets/projects/service-desk/forgot-password.jpg";
+import serviceDeskPasswordReset from "../assets/projects/service-desk/password-reset.jpg";
+import serviceDeskDashboard from "../assets/projects/service-desk/user-dashboard.jpg";
+import serviceDeskUserTickets from "../assets/projects/service-desk/user-ticket-center.jpg";
+import serviceDeskTicketCenter from "../assets/projects/service-desk/ticket-center.jpg";
+import serviceDeskAccessRequests from "../assets/projects/service-desk/access-requests.jpg";
+import serviceDeskAnnouncements from "../assets/projects/service-desk/announcements.jpg";
+import serviceDeskMessages from "../assets/projects/service-desk/messages.jpg";
+import serviceDeskResolved from "../assets/projects/service-desk/ticket-resolved.jpg";
+
+// MollyTech Inventory Analytics
+import inventoryHome from "../assets/projects/inventory/home-inventory-analytics.jpg";
+import inventoryLogin from "../assets/projects/inventory/login.jpg";
+import inventoryProducts from "../assets/projects/inventory/product-listing.jpg";
+import inventorySales from "../assets/projects/inventory/sales.jpg";
+import inventoryArchives from "../assets/projects/inventory/archives.jpg";
+import inventoryForgotPassword from "../assets/projects/inventory/forgot-password.jpg";
+import inventoryEmailReset from "../assets/projects/inventory/email-reset-link.jpg";
+
+// Barangay Management System
+import barangayHome from "../assets/projects/barangay/home-barangay-management.jpg";
+import barangayUserDashboard from "../assets/projects/barangay/user-dashboard.jpg";
+import barangayUserServices from "../assets/projects/barangay/user-services.jpg";
+import barangayServices from "../assets/projects/barangay/services.jpg";
+import barangayOfficials from "../assets/projects/barangay/officials.jpg";
+import barangayOfficialsManagement from "../assets/projects/barangay/barangay-officials.jpg";
+import barangayAdminDashboard from "../assets/projects/barangay/admin-dashboard.jpg";
+
+// Dormitory Management System
 import dormitoryImage from "../assets/projects/dormitory/home-dormitory-management.jpg";
+
+
+/* =====================================
+   PROJECT DATA
+===================================== */
 
 const projects = [
     {
         id: 1,
         title: "EasyLaundry",
-        featured: true,
         description:
-            "A full-stack laundry management platform designed to streamline laundry operations through online service booking, order scheduling, real-time status tracking, and administrative dashboards. Features include an AI-powered chatbot, automated email notifications, Google authentication, and role-based access for customers, staff, and administrators.",
+            "A full-stack laundry management platform designed to streamline laundry operations through online service booking, order scheduling, real-time status tracking, and administrative dashboards. Features include a built-in interactive chatbot, automated email notifications, Google authentication, and role-based access for customers, staff, and administrators.",
         stack: [
             { name: "React", icon: SiReact },
             { name: "TypeScript", icon: SiTypescript },
@@ -56,9 +106,17 @@ const projects = [
             { name: "PostgreSQL", icon: SiPostgresql },
             { name: "Socket.IO", icon: SiSocketdotio }
         ],
+        github: "https://github.com/Mollytovvv/EasyLaundry",
         live: "https://easylaundry.pages.dev",
-        images: [easyLaundryImage],
-        imageClass: "easylaundry-image",
+        images: [
+            easyLaundryHome,
+            easyLaundryLogin,
+            easyLaundryDashboard,
+            easyLaundryBooking,
+            easyLaundryOrders,
+            easyLaundryAI
+        ],
+        imageClass: "easylaundry-image"
     },
 
     {
@@ -77,7 +135,19 @@ const projects = [
         github: "https://github.com/Mollytovvv/MollyTech-Service-Desk",
         demo: "https://youtu.be/_bTyL3zbJE0",
         live: "https://mollytech-service-desk.ralphmolina.dev/",
-        images: [serviceDeskImage],
+        images: [
+            serviceDeskHome,
+            serviceDeskLogin,
+            serviceDeskForgotPassword,
+            serviceDeskPasswordReset,
+            serviceDeskDashboard,
+            serviceDeskUserTickets,
+            serviceDeskTicketCenter,
+            serviceDeskAccessRequests,
+            serviceDeskAnnouncements,
+            serviceDeskMessages,
+            serviceDeskResolved
+        ],
         imageClass: "service-desk-image"
     },
 
@@ -97,7 +167,15 @@ const projects = [
         github: "https://github.com/Mollytovvv/MollyTech-Inventory-Analytics-System",
         demo: "https://youtu.be/4bUfA9BGEfk",
         live: "https://mollytech-inventory-analytics.ralphmolina.dev/login",
-        images: [inventoryImage],
+        images: [
+            inventoryHome,
+            inventoryLogin,
+            inventoryProducts,
+            inventorySales,
+            inventoryArchives,
+            inventoryForgotPassword,
+            inventoryEmailReset
+        ],
         imageClass: "inventory-image"
     },
 
@@ -115,7 +193,15 @@ const projects = [
         ],
         github: "https://github.com/Mollytovvv/Barangay-Management-System",
         demo: "https://youtu.be/GhK7YNUlTw4",
-        images: [barangayImage],
+        images: [
+            barangayHome,
+            barangayUserDashboard,
+            barangayUserServices,
+            barangayServices,
+            barangayOfficials,
+            barangayOfficialsManagement,
+            barangayAdminDashboard
+        ],
         imageClass: "barangay-image"
     },
 
@@ -135,13 +221,203 @@ const projects = [
     }
 ];
 
+
 export default function Projects() {
+
+    /* =====================================
+       GALLERY STATE
+    ===================================== */
+
+    const [selectedProjectId, setSelectedProjectId] = useState(null);
+    const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const [previewIndices, setPreviewIndices] = useState({});
+
+    const touchStartX = useRef(null);
+
+    const selectedProject = projects.find(
+        (project) => project.id === selectedProjectId
+    );
+
+    const currentImages = selectedProject?.images ?? [];
+
+
+    /* =====================================
+       OPEN / CLOSE GALLERY
+    ===================================== */
+
+    const openGallery = (project, imageIndex = 0) => {
+        setSelectedProjectId(project.id);
+        setActiveImageIndex(imageIndex);
+    };
+
+    const closeGallery = useCallback(() => {
+        setSelectedProjectId(null);
+        setActiveImageIndex(0);
+        touchStartX.current = null;
+    }, []);
+
+
+    /* =====================================
+       MODAL IMAGE NAVIGATION
+    ===================================== */
+
+    const showPreviousImage = useCallback(() => {
+        if (!currentImages.length) return;
+
+        setActiveImageIndex((current) =>
+            current === 0
+                ? currentImages.length - 1
+                : current - 1
+        );
+    }, [currentImages]);
+
+    const showNextImage = useCallback(() => {
+        if (!currentImages.length) return;
+
+        setActiveImageIndex((current) =>
+            (current + 1) % currentImages.length
+        );
+    }, [currentImages]);
+
+
+    /* =====================================
+       CARD IMAGE NAVIGATION
+    ===================================== */
+
+    const showPreviousPreview = (project) => {
+        setPreviewIndices((current) => {
+            const index = current[project.id] ?? 0;
+
+            return {
+                ...current,
+                [project.id]: index === 0
+                    ? project.images.length - 1
+                    : index - 1
+            };
+        });
+    };
+
+    const showNextPreview = (project) => {
+        setPreviewIndices((current) => {
+            const index = current[project.id] ?? 0;
+
+            return {
+                ...current,
+                [project.id]: (index + 1) % project.images.length
+            };
+        });
+    };
+
+
+    /* =====================================
+       TOUCH / SWIPE NAVIGATION
+    ===================================== */
+
+    const handleTouchStart = (event) => {
+        touchStartX.current = event.touches[0].clientX;
+    };
+
+    const handlePreviewTouchEnd = (event, project) => {
+        if (touchStartX.current === null) return;
+
+        const difference =
+            touchStartX.current - event.changedTouches[0].clientX;
+
+        if (Math.abs(difference) > 50) {
+            if (difference > 0) {
+                showNextPreview(project);
+            } else {
+                showPreviousPreview(project);
+            }
+        }
+
+        touchStartX.current = null;
+    };
+
+    const handleGalleryTouchEnd = (event) => {
+        if (touchStartX.current === null) return;
+
+        const difference =
+            touchStartX.current - event.changedTouches[0].clientX;
+
+        if (Math.abs(difference) > 50) {
+            if (difference > 0) {
+                showNextImage();
+            } else {
+                showPreviousImage();
+            }
+        }
+
+        touchStartX.current = null;
+    };
+
+
+    /* =====================================
+       KEYBOARD NAVIGATION
+    ===================================== */
+
+    useEffect(() => {
+        if (!selectedProject) return;
+
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                closeGallery();
+            }
+
+            if (event.key === "ArrowLeft") {
+                showPreviousImage();
+            }
+
+            if (event.key === "ArrowRight") {
+                showNextImage();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [
+        selectedProject,
+        closeGallery,
+        showPreviousImage,
+        showNextImage
+    ]);
+
+
+    /* =====================================
+       CARD KEYBOARD ACCESSIBILITY
+    ===================================== */
+
+    const handleCardKeyDown = (event, project) => {
+        if (
+            event.target.closest("a, button") ||
+            (event.key !== "Enter" && event.key !== " ")
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        openGallery(project);
+    };
+
+
+    /* =====================================
+       PROJECT SECTION
+    ===================================== */
+
     return (
         <section
             id="projects"
             className="projects"
         >
             <div className="container">
+
                 <div className="section-header">
                     <span className="section-label">
                         Portfolio
@@ -156,6 +432,9 @@ export default function Projects() {
                     </p>
                 </div>
 
+
+                {/* PROJECT GRID */}
+
                 <motion.div
                     className="projects-grid"
                     variants={staggerContainer}
@@ -163,111 +442,334 @@ export default function Projects() {
                     whileInView="visible"
                     viewport={{
                         once: true,
-                        amount: 0.2
+                        amount: 0.1
                     }}
                 >
-                    {projects.map((project) => (
-                        <motion.article
-                            key={project.id}
-                            className={`project-card ${project.featured ? "featured" : ""}`}
-                            variants={fadeUp}
-                            whileHover={{
-                                y: -8
-                            }}
-                            transition={{
-                                duration: 0.25
-                            }}
-                        >
-                            <div className={`project-preview ${project.imageClass || ""}`}>
-                                {project.featured && (
-                                    <span className="project-badge">
-                                        Featured
-                                    </span>
-                                )}
+                    {projects.map((project) => {
 
-                                {project.images?.length > 0 ? (
-                                    <div className="project-carousel">
-                                        <img
-                                            src={project.images[0]}
-                                            alt={`${project.title} preview`}
-                                        />
-                                    </div>
-                                ) : (
-                                    <span>
-                                        Project Preview
-                                    </span>
-                                )}
-                            </div>
+                        const imageCount = project.images.length;
+                        const previewIndex = previewIndices[project.id] ?? 0;
 
-                            <div className="project-content">
-                                <h3>
-                                    {project.title}
-                                </h3>
+                        return (
+                            <motion.article
+                                key={project.id}
+                                className="project-card"
+                                variants={fadeUp}
+                                whileHover={{
+                                    y: -6
+                                }}
+                                transition={{
+                                    duration: 0.25
+                                }}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`View ${project.title} screenshots`}
+                                onClick={(event) => {
+                                    if (event.target.closest("a, button")) {
+                                        return;
+                                    }
 
-                                {project.subtitle && (
-                                    <span className="project-subtitle">
-                                        {project.subtitle}
-                                    </span>
-                                )}
+                                    openGallery(project);
+                                }}
+                                onKeyDown={(event) =>
+                                    handleCardKeyDown(event, project)
+                                }
+                            >
 
-                                <p>
-                                    {project.description}
-                                </p>
+                                {/* PROJECT PREVIEW */}
 
-                                <div className="project-stack">
-                                    {project.stack.map((tech) => {
-                                        const Icon = tech.icon;
+                                <div
+                                    className={`project-preview ${project.imageClass || ""}`}
+                                    onTouchStart={handleTouchStart}
+                                    onTouchEnd={(event) =>
+                                        handlePreviewTouchEnd(event, project)
+                                    }
+                                >
+                                    {imageCount > 0 ? (
+                                        <>
+                                            <img
+                                                src={project.images[previewIndex]}
+                                                alt={`${project.title} screenshot ${previewIndex + 1}`}
+                                                loading="lazy"
+                                            />
 
-                                        return (
-                                            <span key={tech.name}>
-                                                <Icon />
-                                                {tech.name}
-                                            </span>
-                                        );
-                                    })}
+                                            {imageCount > 1 && (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        className="project-gallery-arrow previous"
+                                                        aria-label="Previous screenshot"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
+                                                            showPreviousPreview(project);
+                                                        }}
+                                                    >
+                                                        <FiChevronLeft />
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className="project-gallery-arrow next"
+                                                        aria-label="Next screenshot"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
+                                                            showNextPreview(project);
+                                                        }}
+                                                    >
+                                                        <FiChevronRight />
+                                                    </button>
+                                                </>
+                                            )}
+
+                                            <div className="project-preview-hint">
+                                                <span>
+                                                    View screenshots
+                                                </span>
+                                            </div>
+
+                                            {imageCount > 1 && (
+                                                <div className="project-image-count">
+                                                    <span>
+                                                        {previewIndex + 1} / {imageCount}
+                                                    </span>
+                                                </div>
+                                            )}
+                                        </>
+                                    ) : (
+                                        <span>
+                                            Project Preview
+                                        </span>
+                                    )}
                                 </div>
 
-                                <div className="project-actions">
-                                    {project.github && (
+
+                                {/* PROJECT CONTENT */}
+
+                                <div className="project-content">
+
+                                    <h3>
+                                        {project.title}
+                                    </h3>
+
+                                    <p>
+                                        {project.description}
+                                    </p>
+
+
+                                    {/* TECHNOLOGY STACK */}
+
+                                    <div className="project-stack">
+                                        {project.stack.map((tech) => {
+                                            const Icon = tech.icon;
+
+                                            return (
+                                                <span key={tech.name}>
+                                                    <Icon />
+                                                    {tech.name}
+                                                </span>
+                                            );
+                                        })}
+                                    </div>
+
+
+                                    {/* PROJECT ACTIONS */}
+
+                                    <div className="project-actions">
+
                                         <a
-                                            href={project.github}
+                                            href={project.github || undefined}
                                             target="_blank"
                                             rel="noreferrer"
+                                            className={!project.github ? "disabled" : ""}
+                                            aria-disabled={!project.github}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+
+                                                if (!project.github) {
+                                                    event.preventDefault();
+                                                }
+                                            }}
                                         >
                                             <SiGithub />
                                             GitHub
                                         </a>
-                                    )}
 
-                                    {project.demo && (
                                         <a
-                                            href={project.demo}
+                                            href={project.demo || undefined}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="demo-video"
+                                            className={`demo-video ${!project.demo ? "disabled" : ""}`}
+                                            aria-disabled={!project.demo}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+
+                                                if (!project.demo) {
+                                                    event.preventDefault();
+                                                }
+                                            }}
                                         >
                                             <FiYoutube />
                                             Demo Video
                                         </a>
-                                    )}
 
-                                    {project.live && (
                                         <a
-                                            href={project.live}
+                                            href={project.live || undefined}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="live-application"
+                                            className={`live-application ${!project.live ? "disabled" : ""}`}
+                                            aria-disabled={!project.live}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+
+                                                if (!project.live) {
+                                                    event.preventDefault();
+                                                }
+                                            }}
                                         >
                                             <FiExternalLink />
                                             Live Application
                                         </a>
-                                    )}
+
+                                    </div>
+
                                 </div>
-                            </div>
-                        </motion.article>
-                    ))}
+
+                            </motion.article>
+                        );
+                    })}
                 </motion.div>
+
             </div>
+
+
+            {/* =====================================
+                RESPONSIVE IMAGE GALLERY
+            ===================================== */}
+
+            {selectedProject && (
+                <div
+                    className="project-lightbox"
+                    onClick={closeGallery}
+                >
+                    <div
+                        className="project-lightbox-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${selectedProject.title} screenshot gallery`}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+
+                        {/* HEADER */}
+
+                        <div className="project-lightbox-header">
+
+                            <div>
+                                <h3>
+                                    {selectedProject.title}
+                                </h3>
+
+                                <span>
+                                    Project Gallery
+                                </span>
+                            </div>
+
+                            <button
+                                type="button"
+                                className="project-lightbox-close"
+                                aria-label="Close gallery"
+                                onClick={closeGallery}
+                            >
+                                <FiX />
+                            </button>
+
+                        </div>
+
+
+                        {/* MAIN IMAGE */}
+
+                        <div
+                            className="project-lightbox-stage"
+                            onTouchStart={handleTouchStart}
+                            onTouchEnd={handleGalleryTouchEnd}
+                        >
+
+                            <img
+                                src={currentImages[activeImageIndex]}
+                                alt={`${selectedProject.title} screenshot ${activeImageIndex + 1}`}
+                            />
+
+                            {currentImages.length > 1 && (
+                                <>
+                                    <button
+                                        type="button"
+                                        className="project-lightbox-arrow previous"
+                                        aria-label="Previous image"
+                                        onClick={showPreviousImage}
+                                    >
+                                        <FiChevronLeft />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="project-lightbox-arrow next"
+                                        aria-label="Next image"
+                                        onClick={showNextImage}
+                                    >
+                                        <FiChevronRight />
+                                    </button>
+                                </>
+                            )}
+
+                        </div>
+
+
+                        {/* FOOTER */}
+
+                        <div className="project-lightbox-footer">
+
+                            <span className="project-lightbox-counter">
+                                {activeImageIndex + 1} / {currentImages.length}
+                            </span>
+
+                            {currentImages.length > 1 && (
+                                <div className="project-lightbox-thumbnails">
+
+                                    {currentImages.map((image, index) => (
+                                        <button
+                                            key={`${selectedProject.id}-${index}`}
+                                            type="button"
+                                            className={
+                                                activeImageIndex === index
+                                                    ? "active"
+                                                    : ""
+                                            }
+                                            aria-label={`View screenshot ${index + 1}`}
+                                            aria-current={
+                                                activeImageIndex === index
+                                                    ? "true"
+                                                    : undefined
+                                            }
+                                            onClick={() =>
+                                                setActiveImageIndex(index)
+                                            }
+                                        >
+                                            <img
+                                                src={image}
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                        </button>
+                                    ))}
+
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+                </div>
+            )}
+
         </section>
     );
 }
