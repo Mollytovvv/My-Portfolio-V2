@@ -34,6 +34,7 @@ import {
 
 import "../styles/projects.css";
 
+import easyLaundryImage from "../assets/projects/easylaundry/home-easylaundry.jpg";
 import serviceDeskImage from "../assets/projects/service-desk/home-service-desk.jpg";
 import inventoryImage from "../assets/projects/inventory/home-inventory-analytics.jpg";
 import barangayImage from "../assets/projects/barangay/home-barangay-management.jpg";
