@@ -57,8 +57,8 @@ const projects = [
             { name: "Socket.IO", icon: SiSocketdotio }
         ],
         live: "https://easylaundry.pages.dev",
-        images: [],
-        imageClass: "easylaundry-image"
+        images: [easyLaundryImage],
+        imageClass: "easylaundry-image",
     },
 
     {
