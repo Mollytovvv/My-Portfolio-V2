@@ -1,8 +1,8 @@
-import { useState } from "react";
 
 import {
     SiReact,
     SiVite,
+    SiTypescript,
     SiNodedotjs,
     SiExpress,
     SiSocketdotio,
@@ -14,7 +14,8 @@ import {
     SiPostgresql,
     SiPhp,
     SiMysql,
-    SiGithub
+    SiGithub,
+    SiFlask
 } from "react-icons/si";
 
 import {
@@ -24,7 +25,6 @@ import {
 } from "react-icons/fi";
 
 import { BsDatabaseFill } from "react-icons/bs";
-import { SiFlask } from "react-icons/si";
 
 import { motion } from "framer-motion";
 import {
@@ -42,6 +42,27 @@ import dormitoryImage from "../assets/projects/dormitory/home-dormitory-manageme
 const projects = [
     {
         id: 1,
+        title: "EasyLaundry",
+        subtitle: "Full-Stack Laundry Management System",
+        featured: true,
+        description:
+            "A full-stack laundry management platform designed to streamline laundry operations through online service booking, order scheduling, real-time status tracking, and administrative dashboards. Features include an AI-powered chatbot, automated email notifications, Google authentication, and role-based access for customers, staff, and administrators.",
+        stack: [
+            { name: "React", icon: SiReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Vite", icon: SiVite },
+            { name: "Node.js", icon: SiNodedotjs },
+            { name: "Express", icon: SiExpress },
+            { name: "PostgreSQL", icon: SiPostgresql },
+            { name: "Socket.IO", icon: SiSocketdotio }
+        ],
+        live: "https://easylaundry.pages.dev",
+        images: [],
+        imageClass: "easylaundry-image"
+    },
+
+    {
+        id: 2,
         title: "MollyTech Service Desk",
         description:
             "A full-stack IT service desk platform engineered to simulate a real-world technical support environment. The system manages the complete support workflow from ticket submission and administrative assignment to technician handling, real-time messaging, notifications, and ticket resolution across user, IT support, technician, and administrator roles.",
@@ -61,7 +82,7 @@ const projects = [
     },
 
     {
-        id: 2,
+        id: 3,
         title: "MollyTech Inventory Analytics",
         description:
             "A web-based inventory and business analytics system built for a small buy-and-sell operation. The system automates inventory tracking, sales records, revenue and profit calculations, and presents business performance through an analytics dashboard.",
@@ -81,7 +102,7 @@ const projects = [
     },
 
     {
-        id: 3,
+        id: 4,
         title: "Barangay Management System",
         description:
             "A full-stack Barangay Management System developed for Barangay Manresa in Quezon City to streamline resident services, document requests, complaint handling, announcements, and administrative records through a centralized web-based platform.",
@@ -95,12 +116,11 @@ const projects = [
         github: "https://github.com/Mollytovvv/Barangay-Management-System",
         demo: "https://youtu.be/GhK7YNUlTw4",
         images: [barangayImage],
-        previewClass: "barangay-preview",
         imageClass: "barangay-image"
     },
 
     {
-        id: 4,
+        id: 5,
         title: "Dormitory Management System",
         description:
             "A C# desktop application developed to manage dormitory-related records, including tenant information and room assignments.",
@@ -116,20 +136,13 @@ const projects = [
 ];
 
 export default function Projects() {
-
-    const [activeImages, setActiveImages] = useState({});
-
     return (
-
         <section
             id="projects"
             className="projects"
         >
-
             <div className="container">
-
                 <div className="section-header">
-
                     <span className="section-label">
                         Portfolio
                     </span>
@@ -141,7 +154,6 @@ export default function Projects() {
                     <p>
                         A collection of software projects I've designed and developed across web, desktop, database, and analytics applications.
                     </p>
-
                 </div>
 
                 <motion.div
@@ -154,9 +166,7 @@ export default function Projects() {
                         amount: 0.2
                     }}
                 >
-
                     {projects.map((project) => (
-
                         <motion.article
                             key={project.id}
                             className={`project-card ${project.featured ? "featured" : ""}`}
@@ -168,85 +178,66 @@ export default function Projects() {
                                 duration: 0.25
                             }}
                         >
-
                             <div className={`project-preview ${project.imageClass || ""}`}>
-
                                 {project.featured && (
-
                                     <span className="project-badge">
                                         Featured
                                     </span>
-
                                 )}
 
-                                {project.images.length > 0 ? (
-
+                                {project.images?.length > 0 ? (
                                     <div className="project-carousel">
-
                                         <img
-                                            src={project.images[activeImages[project.id] || 0]}
+                                            src={project.images[0]}
                                             alt={`${project.title} preview`}
-                                            className={`${project.title === "MollyTech Inventory Analytics" ? "inventory-image" : ""}`}
                                         />
-
                                     </div>
-
                                 ) : (
-
                                     <span>
                                         Project Preview
                                     </span>
-
                                 )}
-
                             </div>
 
                             <div className="project-content">
-
                                 <h3>
                                     {project.title}
                                 </h3>
+
+                                {project.subtitle && (
+                                    <span className="project-subtitle">
+                                        {project.subtitle}
+                                    </span>
+                                )}
 
                                 <p>
                                     {project.description}
                                 </p>
 
                                 <div className="project-stack">
-
                                     {project.stack.map((tech) => {
-
                                         const Icon = tech.icon;
 
                                         return (
-
                                             <span key={tech.name}>
-
                                                 <Icon />
-
                                                 {tech.name}
-
                                             </span>
-
                                         );
-
                                     })}
-
                                 </div>
 
                                 <div className="project-actions">
-
-                                    <a
-                                        href={project.github || "#"}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className={!project.github ? "disabled" : ""}
-                                        onClick={(e) => {
-                                            if (!project.github) e.preventDefault();
-                                        }}
-                                    >
-                                        <SiGithub />
-                                        GitHub
-                                    </a>
+                                    {project.github && (
+                                        <a
+                                            href={project.github}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            <SiGithub />
+                                            GitHub
+                                        </a>
+                                    )}
 
                                     {project.demo && (
                                         <a
@@ -271,21 +262,12 @@ export default function Projects() {
                                             Live Application
                                         </a>
                                     )}
-
                                 </div>
-
                             </div>
-
                         </motion.article>
-
                     ))}
-
                 </motion.div>
-
             </div>
-
         </section>
-
     );
-
 }

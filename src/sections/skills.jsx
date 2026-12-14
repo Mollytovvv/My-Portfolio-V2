@@ -1,3 +1,4 @@
+
 import "../styles/skills.css";
 
 import { motion } from "framer-motion";
@@ -16,11 +17,13 @@ import {
 import {
     SiReact,
     SiVite,
+    SiTypescript,
     SiHtml5,
     SiCss,
     SiJavascript,
     SiNodedotjs,
     SiExpress,
+    SiSocketdotio,
     SiPhp,
     SiPython,
     SiFlask,
@@ -43,14 +46,12 @@ import {
 import { VscVscode } from "react-icons/vsc";
 
 const skillGroups = [
-
     {
         title: "Frontend",
-
         icon: HiOutlineCodeBracket,
-
         skills: [
             { name: "React", icon: SiReact },
+            { name: "TypeScript", icon: SiTypescript },
             { name: "Vite", icon: SiVite },
             { name: "HTML5", icon: SiHtml5 },
             { name: "CSS3", icon: SiCss },
@@ -60,12 +61,11 @@ const skillGroups = [
 
     {
         title: "Backend",
-
         icon: HiOutlineServerStack,
-
         skills: [
             { name: "Node.js", icon: SiNodedotjs },
             { name: "Express", icon: SiExpress },
+            { name: "Socket.IO", icon: SiSocketdotio },
             { name: "PHP", icon: SiPhp },
             { name: "Python", icon: SiPython },
             { name: "Flask", icon: SiFlask },
@@ -75,9 +75,7 @@ const skillGroups = [
 
     {
         title: "Databases",
-
         icon: HiOutlineCircleStack,
-
         skills: [
             { name: "MongoDB", icon: SiMongodb },
             { name: "MySQL", icon: SiMysql },
@@ -88,9 +86,7 @@ const skillGroups = [
 
     {
         title: "Developer Tools",
-
         icon: HiOutlineWrenchScrewdriver,
-
         skills: [
             { name: "Git", icon: FaGitAlt },
             { name: "GitHub", icon: FaGithub },
@@ -100,18 +96,14 @@ const skillGroups = [
             { name: "Figma", icon: SiFigma }
         ]
     }
-
 ];
 
 export default function Skills() {
-
     return (
-
         <section
             id="skills"
             className="skills"
         >
-
             <div className="container">
 
                 <motion.div
@@ -121,10 +113,9 @@ export default function Skills() {
                     whileInView="visible"
                     viewport={{
                         once: true,
-                        amount: .2
+                        amount: 0.2
                     }}
                 >
-
                     <span className="section-label">
                         Technologies
                     </span>
@@ -138,7 +129,6 @@ export default function Skills() {
                         development tools I use to build modern
                         web applications and software solutions.
                     </p>
-
                 </motion.div>
 
                 <motion.div
@@ -148,97 +138,68 @@ export default function Skills() {
                     whileInView="visible"
                     viewport={{
                         once: true,
-                        amount: .2
+                        amount: 0.2
                     }}
                 >
+                    {skillGroups.map((group) => {
+                        const GroupIcon = group.icon;
 
-                    {
-                        skillGroups.map((group) => {
+                        return (
+                            <motion.article
+                                key={group.title}
+                                className="skill-card"
+                                variants={fadeUp}
+                                whileHover={{
+                                    y: -10,
+                                    scale: 1.015
+                                }}
+                            >
+                                <div className="skill-card-header">
 
-                            const GroupIcon = group.icon;
-
-                            return (
-
-                                <motion.article
-                                    key={group.title}
-                                    className="skill-card"
-                                    variants={fadeUp}
-                                    whileHover={{
-                                        y: -10,
-                                        scale: 1.015
-                                    }}
-                                >
-
-                                    <div className="skill-card-header">
-
-                                        <div className="skill-icon-wrapper">
-
-                                            <GroupIcon
-                                                className="skill-card-icon"
-                                            />
-
-                                        </div>
-
-                                        <div className="skill-card-info">
-
-                                            <h3>
-                                                {group.title}
-                                            </h3>
-
-                                        </div>
-
+                                    <div className="skill-icon-wrapper">
+                                        <GroupIcon className="skill-card-icon" />
                                     </div>
 
-                                    <div className="skill-list">
-
-                                        {
-                                            group.skills.map((skill) => {
-
-                                                const SkillIcon = skill.icon;
-
-                                                return (
-
-                                                    <motion.span
-                                                        key={skill.name}
-                                                        className="skill-pill"
-                                                        whileHover={{
-                                                            y: -3,
-                                                            scale: 1.04
-                                                        }}
-                                                        whileTap={{
-                                                            scale: .96
-                                                        }}
-                                                        transition={{
-                                                            duration: .2
-                                                        }}
-                                                    >
-
-                                                        <SkillIcon />
-
-                                                        {skill.name}
-
-                                                    </motion.span>
-
-                                                );
-
-                                            })
-                                        }
-
+                                    <div className="skill-card-info">
+                                        <h3>
+                                            {group.title}
+                                        </h3>
                                     </div>
 
-                                </motion.article>
+                                </div>
 
-                            );
+                                <div className="skill-list">
+                                    {group.skills.map((skill) => {
+                                        const SkillIcon = skill.icon;
 
-                        })
-                    }
+                                        return (
+                                            <motion.span
+                                                key={skill.name}
+                                                className="skill-pill"
+                                                whileHover={{
+                                                    y: -3,
+                                                    scale: 1.04
+                                                }}
+                                                whileTap={{
+                                                    scale: 0.96
+                                                }}
+                                                transition={{
+                                                    duration: 0.2
+                                                }}
+                                            >
+                                                <SkillIcon />
+                                                {skill.name}
+                                            </motion.span>
+                                        );
+                                    })}
+                                </div>
 
+                            </motion.article>
+                        );
+                    })}
                 </motion.div>
 
             </div>
-
         </section>
-
     );
-
 }
