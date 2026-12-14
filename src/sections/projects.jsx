@@ -43,7 +43,6 @@ const projects = [
     {
         id: 1,
         title: "EasyLaundry",
-        subtitle: "Full-Stack Laundry Management System",
         featured: true,
         description:
             "A full-stack laundry management platform designed to streamline laundry operations through online service booking, order scheduling, real-time status tracking, and administrative dashboards. Features include an AI-powered chatbot, automated email notifications, Google authentication, and role-based access for customers, staff, and administrators.",
